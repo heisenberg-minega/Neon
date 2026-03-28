@@ -57,21 +57,9 @@ TEMPLATES = [
 WSGI_APPLICATION = 'test_banking_system.wsgi.application'
 
 DATABASES = {
-    "default": dj_database_url.parse(
-        "postgresql://postgres.fijiitislcpxpvbzhbfr:BISUtestbankingsystem@aws-1-ap-southeast-2.pooler.supabase.com:6543/postgres?pgbouncer=true"
-    )
-}
-
-DATABASES["default"]["CONN_MAX_AGE"] = 60
-DATABASES["default"]["OPTIONS"] = {
-    "sslmode": "require",
-}
-DATABASES["default"]["DISABLE_SERVER_SIDE_CURSORS"] = True
-
-CACHES = {
-    "default": {
-        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
-        "LOCATION": "unique-snowflake",
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
 
